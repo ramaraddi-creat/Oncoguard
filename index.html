@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ONCOGUARD AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <div class="brand">
+        <h1>ONCOGUARD AI</h1>
+        <p>AI-Based Ovarian Screening System</p>
+    </div>
+
+    <div class="system-status">
+        <span>System Status</span>
+        <strong id="systemStatus">Ready</strong>
+    </div>
+
+</header>
+
+
+<!-- ================= NAVIGATION ================= -->
+
+<nav class="navigation">
+
+    <button
+        class="nav-button active"
+        onclick="showSection('dashboard', this)">
+        Dashboard
+    </button>
+
+    <button
+        class="nav-button"
+        onclick="showSection('sensors', this)">
+        Sensors
+    </button>
+
+    <button
+        class="nav-button"
+        onclick="showSection('history', this)">
+        History
+    </button>
+
+    <button
+        class="nav-button"
+        onclick="showSection('about', this)">
+        About
+    </button>
+
+</nav>
+
+
+<main>
+
+
+<!-- =====================================================
+     DASHBOARD
+===================================================== -->
+
+<section id="dashboard" class="section active">
+
+    <h2>Dashboard</h2>
+
+    <!-- PATIENT INFORMATION -->
+
+    <div class="panel">
+
+        <h2>Patient Information</h2>
+
+        <div class="patient-grid">
+
+            <div class="input-group">
+
+                <label for="patientName">
+                    Patient Name
+                </label>
+
+                <input
+                    type="text"
+                    id="patientName"
+                    placeholder="Enter patient name">
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="patientAge">
+                    Age
+                </label>
+
+                <input
+                    type="number"
+                    id="patientAge"
+                    placeholder="Enter age"
+                    min="1"
+                    max="120">
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="patientId">
+                    Patient ID
+                </label>
+
+                <input
+                    type="text"
+                    id="patientId"
+                    placeholder="Example: P001">
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="patientSex">
+                    Sex
+                </label>
+
+                <select id="patientSex">
+
+                    <option value="">
+                        Select
+                    </option>
+
+                    <option value="Female">
+                        Female
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div class="button-row">
+
+            <button
+                class="primary-button"
+                onclick="startScan()">
+
+                Start Sensor Scan
+
+            </button>
+
+
+            <button
+                class="secondary-button"
+                onclick="resetPatient()">
+
+                Reset
+
+            </button>
+
+        </div>
+
+
+        <p
+            id="scanMessage"
+            class="message">
+        </p>
+
+    </div>
+
+
+    <!-- STATUS CARDS -->
+
+    <div class="status-grid">
+
+        <div class="card">
+
+            <h3>System Status</h3>
+
+            <p id="dashboardSystemStatus">
+                Ready
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Sensor Status</h3>
+
+            <p id="dashboardSensorStatus">
+                Waiting
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Last Analysis</h3>
+
+            <p id="lastAnalysis">
+                Not analyzed yet
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- SENSOR READINGS -->
+
+    <div class="panel">
+
+        <h2>Sensor Readings</h2>
+
+        <p class="description">
+            Current readings received from the prototype sensors.
+        </p>
+
+
+        <div class="sensor-grid">
+
+
+            <div class="sensor-card">
+
+                <h3>Sensor 1</h3>
+
+                <div
+                    class="sensor-value"
+                    id="sensor1">
+
+                    0.00
+
+                </div>
+
+                <span class="sensor-unit">
+                    Prototype Value
+                </span>
+
+            </div>
+
+
+            <div class="sensor-card">
+
+                <h3>Sensor 2</h3>
+
+                <div
+                    class="sensor-value"
+                    id="sensor2">
+
+                    0.00
+
+                </div>
+
+                <span class="sensor-unit">
+                    Prototype Value
+                </span>
+
+            </div>
+
+
+            <div class="sensor-card">
+
+                <h3>Sensor 3</h3>
+
+                <div
+                    class="sensor-value"
+                    id="sensor3">
+
+                    0.00
+
+                </div>
+
+                <span class="sensor-unit">
+                    Prototype Value
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="primary-button"
+            onclick="readSensorData()">
+
+            Read Sensor Data
+
+        </button>
+
+
+        <p
+            id="sensorMessage"
+            class="message">
+        </p>
+
+    </div>
+
+
+    <!-- AI ANALYSIS -->
+
+    <div class="panel">
+
+        <h2>AI Screening Analysis</h2>
+
+        <p class="description">
+
+            Analyze the latest sensor readings using the
+            prototype AI screening logic.
+
+        </p>
+
+
+        <button
+            class="analyze-button"
+            onclick="analyzeData()">
+
+            Analyze Data
+
+        </button>
+
+
+        <p
+            id="analysisMessage"
+            class="message">
+        </p>
+
+    </div>
+
+
+    <!-- RESULT -->
+
+    <div class="result-panel">
+
+        <h2>AI Analysis Result</h2>
+
+
+        <div
+            id="resultBox"
+            class="result-box neutral">
+
+            <h3 id="riskLevel">
+                Waiting for Analysis
+            </h3>
+
+            <p id="riskDescription">
+
+                Start a sensor scan and analyze the
+                collected sensor readings.
+
+            </p>
+
+        </div>
+
+
+        <div class="disclaimer">
+
+            <strong>Important:</strong>
+
+            ONCOGUARD AI is an academic research prototype.
+            The displayed result is not a medical diagnosis
+            and requires clinical validation before any real
+            medical use.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SENSORS
+===================================================== -->
+
+<section id="sensors" class="section">
+
+    <h2>Sensor Monitoring</h2>
+
+    <div class="panel">
+
+        <h2>Current Sensor Data</h2>
+
+        <p class="description">
+
+            Patient:
+            <strong id="sensorPatientName">
+                No patient selected
+            </strong>
+
+        </p>
+
+
+        <div class="sensor-grid">
+
+
+            <div class="sensor-card">
+
+                <h3>Sensor 1</h3>
+
+                <div
+                    class="sensor-value"
+                    id="sensorPage1">
+
+                    0.00
+
+                </div>
+
+            </div>
+
+
+            <div class="sensor-card">
+
+                <h3>Sensor 2</h3>
+
+                <div
+                    class="sensor-value"
+                    id="sensorPage2">
+
+                    0.00
+
+                </div>
+
+            </div>
+
+
+            <div class="sensor-card">
+
+                <h3>Sensor 3</h3>
+
+                <div
+                    class="sensor-value"
+                    id="sensorPage3">
+
+                    0.00
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= ONE GRAPH ONLY ================= -->
+
+    <div class="panel">
+
+        <h2>Sensor Data Graph</h2>
+
+        <p class="description">
+
+            The graph is updated whenever new sensor data
+            is read. A new graph is NOT created.
+
+        </p>
+
+
+        <div class="graph-container">
+
+            <canvas id="sensorGraph"></canvas>
+
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <h2>Graph Information</h2>
+
+        <p class="description">
+
+            The graph shows the sensor readings collected
+            during the current patient scan.
+
+        </p>
+
+        <div class="graph-legend">
+
+            <span>
+                <i class="legend-blue"></i>
+                Sensor 1
+            </span>
+
+            <span>
+                <i class="legend-green"></i>
+                Sensor 2
+            </span>
+
+            <span>
+                <i class="legend-orange"></i>
+                Sensor 3
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     HISTORY
+===================================================== -->
+
+<section id="history" class="section">
+
+    <h2>Patient History</h2>
+
+    <div class="panel">
+
+        <div class="history-header">
+
+            <div>
+
+                <h2>Previous Patient Records</h2>
+
+                <p class="description">
+
+                    Each completed scan is stored with
+                    patient information and sensor readings.
+
+                </p>
+
+            </div>
+
+
+            <button
+                class="danger-button"
+                onclick="clearHistory()">
+
+                Clear History
+
+            </button>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>No.</th>
+
+                        <th>Patient Name</th>
+
+                        <th>Patient ID</th>
+
+                        <th>Age</th>
+
+                        <th>Sex</th>
+
+                        <th>Date & Time</th>
+
+                        <th>Sensor 1</th>
+
+                        <th>Sensor 2</th>
+
+                        <th>Sensor 3</th>
+
+                        <th>Result</th>
+
+                        <th>View</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="historyTable">
+
+                    <tr>
+
+                        <td
+                            colspan="11"
+                            class="empty-history">
+
+                            No patient records available.
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- SELECTED PATIENT DETAILS -->
+
+    <div
+        id="historyDetails"
+        class="panel history-details"
+        style="display:none;">
+
+        <h2>Patient Record Details</h2>
+
+        <div
+            id="selectedPatientDetails">
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<section id="about" class="section">
+
+    <h2>About ONCOGUARD AI</h2>
+
+
+    <div class="panel">
+
+        <h2>Project Description</h2>
+
+        <p class="description">
+
+            ONCOGUARD AI is an AI and sensor-based academic
+            research prototype intended to demonstrate
+            collection and analysis of sensor measurements
+            for early screening research.
+
+        </p>
+
+    </div>
+
+
+    <div class="panel">
+
+        <h2>How the System Works</h2>
+
+
+        <div class="steps">
+
+
+            <div class="step">
+
+                <span>1</span>
+
+                <div>
+
+                    <h3>Patient Registration</h3>
+
+                    <p>
+
+                        Enter the patient's name, age,
+                        patient ID and sex.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="step">
+
+                <span>2</span>
+
+                <div>
+
+                    <h3>Sensor Data Collection</h3>
+
+                    <p>
+
+                        The prototype collects sensor
+                        measurements.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="step">
+
+                <span>3</span>
+
+                <div>
+
+                    <h3>Graph Visualization</h3>
+
+                    <p>
+
+                        Sensor values are displayed in
+                        one continuously updated graph.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="step">
+
+                <span>4</span>
+
+                <div>
+
+                    <h3>AI Screening</h3>
+
+                    <p>
+
+                        The prototype analysis processes
+                        the collected sensor values.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="step">
+
+                <span>5</span>
+
+                <div>
+
+                    <h3>Patient History</h3>
+
+                    <p>
+
+                        The patient information, sensor
+                        values and analysis result are
+                        stored as one record.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="disclaimer">
+
+        <strong>Research Prototype:</strong>
+
+        This software is for academic demonstration and
+        research purposes. It does not diagnose ovarian
+        cysts or any other medical condition.
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<footer>
+
+    ONCOGUARD AI © 2026 |
+    Academic Research Prototype
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
